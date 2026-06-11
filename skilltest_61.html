@@ -286,9 +286,10 @@ body{font-family:-apple-system,'Hiragino Sans',sans-serif;background:#f5f5f3;col
     <button class="mclose" onclick="closeCSV()" type="button">✕</button>
     <div class="mtitle">📊 CSVデータ</div>
     <div class="msub" id="csv-filename"></div>
-    <p style="font-size:13px;color:#444;margin-bottom:10px;line-height:1.6">「コピーする」を押して、メモアプリやメールに貼り付けて保存してください。PCで開くとExcelで使えます。</p>
-    <button class="btn btn-g" onclick="copyCSV()" type="button" style="margin-bottom:10px">📋 全部コピーする</button>
-    <textarea id="csv-content" style="width:100%;height:200px;font-size:10px;padding:8px;border-radius:8px;border:1px solid #ddd;background:#f8f8f8;font-family:monospace;resize:none" readonly></textarea>
+    <p style="font-size:13px;color:#444;margin-bottom:12px;line-height:1.6">ダウンロードが始まらない場合は「コピーしてメールで送る」を使ってください。</p>
+    <button class="btn btn-g" onclick="copyCSV()" type="button" style="margin-bottom:8px">📧 コピーしてメールで送る</button>
+    <p style="font-size:11px;color:#888;margin-bottom:10px;text-align:center">↑ コピー後、自分宛にメールで送るとPCでExcel保存できます</p>
+    <textarea id="csv-content" style="width:100%;height:150px;font-size:10px;padding:8px;border-radius:8px;border:1px solid #ddd;background:#f8f8f8;font-family:monospace;resize:none" readonly></textarea>
     <button class="btn btn-w" onclick="closeCSV()" type="button">閉じる</button>
   </div>
 </div>
@@ -961,30 +962,33 @@ function doImport() {
 
 /* ===== CSV ===== */
 function dlCSV(csv, fn) {
-  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  if (isIOS) {
+  try {
+    // data: URI方式（iOS Safari対応）
+    var bom = '\uFEFF';
+    var dataUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(bom + csv);
+    var a = document.createElement('a');
+    a.href = dataUri;
+    a.download = fn;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); }, 100);
+  } catch(e) {
+    // フォールバック：画面に表示
     document.getElementById('csv-filename').textContent = fn;
     document.getElementById('csv-content').value = '\uFEFF' + csv;
     document.getElementById('m-csv').className = 'mover';
-    return;
   }
-  var blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href=url; a.download=fn;
-  document.body.appendChild(a); a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
 }
 function closeCSV() { document.getElementById('m-csv').className = 'mover hide'; }
 function copyCSV() {
   var ta = document.getElementById('csv-content');
-  ta.select();
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(ta.value).then(function(){
-      alert('コピーしました！\nPCのメールなどに貼り付けて\n.csvで保存するとExcelで開けます。');
+      alert('コピーしました！\nメールなどでPCに送って\n.csvとして保存するとExcelで開けます。');
     });
   } else {
+    ta.select();
     document.execCommand('copy');
     alert('コピーしました！');
   }
