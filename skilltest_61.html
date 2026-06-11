@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>スキルテスト 61期</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'Hiragino Sans',sans-serif;background:#f5f5f3;color:#1a1a18;min-height:100vh}
+.app{max-width:480px;margin:0 auto;padding-bottom:70px}
+/* Header */
+.hdr{background:#fff;border-bottom:1px solid #e0e0e0;padding:14px 16px 10px;text-align:center;position:sticky;top:0;z-index:50}
+.hdr-title{font-size:16px;font-weight:700}
+.hdr-sub{font-size:11px;color:#888;margin-top:2px}
+.chip{display:inline-block;background:#E1F5EE;color:#0F6E56;font-size:12px;font-weight:600;padding:3px 12px;border-radius:99px;margin-top:6px;cursor:pointer;border:none}
+/* Nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #e0e0e0;display:flex;z-index:50}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 4px 10px;cursor:pointer;color:#aaa;font-size:10px;background:none;border:none;gap:3px}
+.nb.on{color:#1D9E75}
+.nb svg{width:22px;height:22px}
+/* Pages */
+.pg{display:none;padding:16px}
+.pg.on{display:block}
+/* Cards */
+.card{background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:16px;margin-bottom:12px}
+.clbl{font-size:11px;font-weight:700;color:#888;letter-spacing:.06em;margin-bottom:12px}
+/* Inputs */
+.flbl{font-size:12px;color:#666;display:block;margin-bottom:5px}
+.inp{width:100%;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid #ddd;background:#f8f8f8;color:#1a1a18;outline:none;-webkit-appearance:none}
+.inp:focus{border-color:#1D9E75}
+.fld{margin-bottom:14px}
+/* Pos tabs */
+.ptabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.ptab{padding:10px 4px;border-radius:8px;border:1px solid #ddd;background:#f5f5f3;color:#888;font-size:13px;font-weight:600;cursor:pointer;text-align:center;-webkit-appearance:none}
+.ptab.on{color:#fff}
+.ptab.ko.on{background:#1D9E75;border-color:#0F6E56}
+.ptab.zen.on{background:#185FA5;border-color:#0D3F7A}
+.ptab.sh.on{background:#D4820A;border-color:#A0610A}
+/* Score items */
+.sitem{padding:14px 0;border-bottom:1px solid #f0f0f0}
+.sitem:last-child{border-bottom:none}
+.sname{font-size:15px;font-weight:600;color:#1a1a18;margin-bottom:10px}
+.sctrl{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.sbtn{width:40px;height:40px;border-radius:50%;border:2px solid #1D9E75;background:#fff;color:#1D9E75;font-size:22px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;line-height:1}
+.sbtn:active{background:#1D9E75;color:#fff}
+.snum{font-size:22px;font-weight:800;min-width:32px;text-align:center;color:#1a1a18}
+.sinp{width:56px;font-size:22px;font-weight:800;text-align:center;color:#1a1a18;border:2px solid #e0e0e0;border-radius:8px;padding:4px 2px;background:#f8f8f8;-webkit-appearance:none;outline:none}
+.sinp:focus{border-color:#1D9E75;background:#fff}
+.smax{font-size:13px;color:#aaa}
+/* Total */
+.total{background:#E1F5EE;border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tlbl{font-size:13px;color:#0F6E56;font-weight:600}
+.tnum{font-size:26px;font-weight:800;color:#0F6E56}
+.tden{font-size:14px;color:#1D9E75}
+/* Buttons */
+.btn{width:100%;padding:14px;border-radius:8px;border:none;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px;-webkit-appearance:none}
+.btn-g{background:#1D9E75;color:#fff}
+.btn-g:active{background:#0F6E56}
+.btn-w{background:#f5f5f3;color:#555;border:1px solid #ddd}
+.btn-r{background:#fff;color:#A32D2D;border:1px solid #E24B4A}
+.btn-o{background:#fff;color:#1D9E75;border:2px solid #1D9E75}
+/* Pills */
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;margin-left:4px;font-weight:600}
+.pko{background:#E1F5EE;color:#0F6E56}
+.pzen{background:#E6F1FB;color:#185FA5}
+.psh{background:#FAEEDA;color:#633806}
+/* Stats */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sbox{background:#f5f5f3;border-radius:8px;padding:12px}
+.slbl{font-size:11px;color:#888;margin-bottom:4px}
+.sval{font-size:20px;font-weight:700}
+.ssub{font-size:11px;color:#888;margin-top:2px}
+/* Rank */
+.rcard{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.rbadge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.rb1{background:#FFD700;color:#6b4c00}
+.rb2{background:#C0C0C0;color:#444}
+.rb3{background:#CD7F32;color:#fff}
+.rbn{background:#f0f0f0;color:#888}
+.rinfo{flex:1;min-width:0}
+.prog{height:5px;background:#f0f0f0;border-radius:3px;margin:5px 0 3px;overflow:hidden}
+.progf{height:100%;background:#1D9E75;border-radius:3px}
+/* Records */
+.recc{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+/* Filter */
+.frow{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
+.fb{flex-shrink:0;padding:6px 14px;border-radius:99px;border:1px solid #ddd;background:#f5f5f3;color:#888;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;-webkit-appearance:none}
+.fb.on{background:#1D9E75;border-color:#0F6E56;color:#fff}
+/* Sort */
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.srow label{font-size:12px;color:#888;white-space:nowrap}
+.srow select{flex:1;font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid #ddd;background:#f5f5f3;color:#1a1a18;outline:none;-webkit-appearance:none}
+/* Divider */
+.div{height:1px;background:#f0f0f0;margin:14px 0}
+/* Setup */
+.setup{padding:48px 16px;text-align:center}
+.setup-icon{font-size:52px;margin-bottom:14px}
+.setup h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.setup p{font-size:13px;color:#888;margin-bottom:24px;line-height:1.7}
+/* Settings */
+.seti{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.seti input[type=text]{flex:1;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#f5f5f3;color:#1a1a18;-webkit-appearance:none}
+.seti input[type=number]{width:60px;font-size:14px;padding:8px 6px;border-radius:8px;border:1px solid #ddd;background:#f5f5f3;color:#1a1a18;text-align:center;-webkit-appearance:none}
+.dbtn{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;background:none;color:#888;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-appearance:none}
+.arow{display:flex;gap:6px;margin-top:8px}
+.arow input{flex:1;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#f5f5f3;color:#1a1a18;-webkit-appearance:none}
+.arow button{padding:8px 14px;border-radius:8px;border:2px solid #1D9E75;background:none;color:#1D9E75;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;-webkit-appearance:none}
+/* Modal */
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.mover.hide{display:none}
+.mbox{background:#fff;border-radius:20px 20px 0 0;padding:24px 20px 44px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.mtitle{font-size:18px;font-weight:800;margin-bottom:4px}
+.msub{font-size:12px;color:#888;margin-bottom:16px;line-height:1.6}
+.mclose{float:right;background:#f5f5f3;border:none;border-radius:50%;width:30px;height:30px;font-size:18px;cursor:pointer;color:#888;-webkit-appearance:none}
+/* Confirm */
+.crow{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;border-bottom:1px solid #f0f0f0}
+.crow:last-child{border-bottom:none}
+/* Sync tabs */
+.stabrow{display:flex;gap:8px;margin-bottom:16px}
+.stab{flex:1;padding:9px;border-radius:8px;border:1px solid #ddd;background:#f5f5f3;color:#888;font-size:13px;font-weight:700;cursor:pointer;-webkit-appearance:none}
+.stab.on{background:#1D9E75;border-color:#0F6E56;color:#fff}
+.steps{background:#f5f5f3;border-radius:8px;padding:14px;margin-bottom:14px}
+.steps ol{padding-left:18px}
+.steps li{font-size:13px;color:#666;margin-bottom:5px;line-height:1.5}
+.tarea{width:100%;font-size:11px;padding:10px;border-radius:8px;border:1px solid #ddd;background:#f5f5f3;color:#1a1a18;resize:vertical;margin-bottom:8px;font-family:monospace;word-break:break-all;-webkit-appearance:none}
+/* Edit score */
+.esc{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.escn{flex:1;font-size:14px;color:#1a1a18}
+.escbtn{width:36px;height:36px;border-radius:50%;border:2px solid #1D9E75;background:#fff;color:#1D9E75;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-appearance:none;line-height:1}
+.escbtn:active{background:#1D9E75;color:#fff}
+.escnum{font-size:17px;font-weight:800;min-width:28px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hdr">
+  <div class="hdr-title">🎾 ソフトテニス スキルテスト</div>
+  <div class="hdr-sub">61期</div>
+  <button class="chip" id="chip" onclick="resetTeacher()" style="display:none" type="button"></button>
+</div>
+
+<!-- Sync status bar -->
+<div id="sync-bar" style="display:none;padding:6px 16px;font-size:12px;font-weight:600;text-align:center"></div>
+
+<!-- Setup -->
+<div class="pg on" id="pg-setup">
+  <div class="setup">
+    <div class="setup-icon">🎾</div>
+    <h2>採点者名を入力</h2>
+    <p>このスマホを使う先生の名前を入力してください。</p>
+    <div class="fld">
+      <label class="flbl">先生の名前</label>
+      <input class="inp" id="inp-teacher" placeholder="例）田中" type="text" style="font-size:18px;padding:12px 14px">
+    </div>
+    <button class="btn btn-g" onclick="startApp()" type="button">はじめる →</button>
+  </div>
+</div>
+
+<!-- Score -->
+<div class="pg" id="pg-score">
+  <div class="fld">
+    <label class="flbl">選手名</label>
+    <input class="inp" id="inp-player" placeholder="選手の名前を入力" type="text">
+  </div>
+  <div class="ptabs">
+    <button class="ptab ko on" id="ptab-ko" onclick="setPos('ko')" type="button">後衛</button>
+    <button class="ptab zen" id="ptab-zen" onclick="setPos('zen')" type="button">前衛</button>
+    <button class="ptab sh" id="ptab-sh" onclick="setPos('sh')" type="button">初心者</button>
+  </div>
+  <div class="card">
+    <div class="clbl" id="score-lbl">後衛スキル採点</div>
+    <div id="score-list"></div>
+  </div>
+  <div class="total">
+    <span class="tlbl">合計スコア</span>
+    <span><span class="tnum" id="tot-num">0</span> <span class="tden" id="tot-den">/ 80</span></span>
+  </div>
+  <button class="btn btn-g" onclick="openConfirm()" type="button">採点内容を確認する →</button>
+</div>
+
+<!-- Ranking -->
+<div class="pg" id="pg-rank">
+  <button class="btn btn-g" onclick="syncFromServer()" type="button" style="margin-bottom:12px">🔄 最新データを取得する</button>
+  <div class="sgrid" id="sgrid"></div>
+  <div class="frow" id="frow"></div>
+  <div class="srow">
+    <label>順位基準:</label>
+    <select id="rank-sel" onchange="renderRank()"></select>
+  </div>
+  <div id="rank-list"></div>
+  <div class="div"></div>
+  <button class="btn btn-o" onclick="expCSV()" type="button">📊 CSVエクスポート（Excel対応）</button>
+  <button class="btn btn-o" onclick="expCSVItem()" type="button">📋 項目別集計CSVをエクスポート</button>
+</div>
+
+<!-- Records -->
+<div class="pg" id="pg-rec">
+  <button class="btn btn-g" onclick="syncFromServer()" type="button">🔄 最新データを取得する</button>
+  <button class="btn btn-o" onclick="openSync()" type="button">📋 手動でデータを共有する（オフライン用）</button>
+  <div id="rec-list"></div>
+  <p id="rec-empty" style="display:none;text-align:center;padding:40px 0;color:#aaa;font-size:14px">まだ記録がありません</p>
+  <div id="rec-del" style="display:none;margin-top:4px">
+    <button class="btn btn-w" onclick="delAll()" type="button">⚠️ 記録をすべて削除</button>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="pg" id="pg-set">
+  <div class="card">
+    <div class="clbl">採点者名</div>
+    <input class="inp" id="set-teacher" placeholder="先生の名前" type="text" oninput="D.teacher=this.value;save();document.getElementById('chip').textContent=this.value">
+  </div>
+  <div id="set-items"></div>
+  <div class="div"></div>
+  <button class="btn btn-w" onclick="if(confirm('すべての記録を削除しますか？')){delAll()}" type="button">⚠️ 記録をすべて削除</button>
+</div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="nav" id="nav" style="display:none">
+  <button class="nb on" id="nb-score" onclick="goto('score')" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M8 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M9 12h6M9 16h4"/></svg>
+    採点
+  </button>
+  <button class="nb" id="nb-rank" onclick="goto('rank')" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 20v-8M12 20V4M18 20v-5"/></svg>
+    集計・順位
+  </button>
+  <button class="nb" id="nb-rec" onclick="goto('rec')" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    記録一覧
+  </button>
+  <button class="nb" id="nb-set" onclick="goto('set')" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    設定
+  </button>
+</nav>
+
+<!-- Confirm Modal -->
+<div class="mover hide" id="m-confirm">
+  <div class="mbox">
+    <button class="mclose" onclick="closeConfirm()" type="button">✕</button>
+    <div class="mtitle">📋 採点確認</div>
+    <div class="msub">内容を確認して「記録する」を押してください</div>
+    <div id="confirm-body" style="background:#f5f5f3;border-radius:8px;padding:14px;margin-bottom:16px"></div>
+    <button class="btn btn-g" onclick="doRecord()" type="button">✔ この内容で記録する</button>
+    <button class="btn btn-w" onclick="closeConfirm()" type="button">← 採点に戻る</button>
+  </div>
+</div>
+
+<!-- Sync Modal -->
+<div class="mover hide" id="m-sync" onclick="if(event.target===this)closeSync()">
+  <div class="mbox">
+    <button class="mclose" onclick="closeSync()" type="button">✕</button>
+    <div class="mtitle">🔄 データ共有</div>
+    <div class="msub">3台のスマホで採点データをやり取りできます</div>
+    <div class="stabrow">
+      <button class="stab on" id="stab-s" onclick="syncTab('send')" type="button">📤 他の端末に送る</button>
+      <button class="stab" id="stab-r" onclick="syncTab('recv')" type="button">📥 受け取る</button>
+    </div>
+    <div id="spanel-s">
+      <div class="steps"><ol>
+        <li>「コピーする」ボタンを押す</li>
+        <li>LINEなどで他の先生に送る</li>
+        <li>受け取った先生は「受け取る」タブに貼り付ける</li>
+      </ol></div>
+      <button class="btn btn-g" onclick="doCopy()" type="button">📋 コピーする</button>
+      <p style="font-size:11px;color:#aaa;text-align:center;margin-top:4px">↓ コピー内容のプレビュー</p>
+      <textarea class="tarea" id="exp-data" readonly style="height:50px;margin-top:6px"></textarea>
+    </div>
+    <div id="spanel-r" style="display:none">
+      <div class="steps"><ol>
+        <li>他の先生から送られた文字列をコピー</li>
+        <li>下の枠を長押し → ペーストで貼り付け</li>
+        <li>「取り込む」を押す（重複は自動スキップ）</li>
+      </ol></div>
+      <textarea class="tarea" id="imp-data" placeholder="ここに貼り付けてください..." style="height:100px"></textarea>
+      <button class="btn btn-g" onclick="doImport()" type="button">✔ 取り込む</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="mover hide" id="m-edit">
+  <div class="mbox">
+    <button class="mclose" onclick="closeEdit()" type="button">✕</button>
+    <div class="mtitle">✏️ 記録を修正</div>
+    <div class="msub">修正後「保存する」を押してください</div>
+    <div class="fld">
+      <label class="flbl">選手名</label>
+      <input class="inp" id="edit-player" type="text">
+    </div>
+    <div class="fld">
+      <label class="flbl">ポジション</label>
+      <div class="ptabs">
+        <button class="ptab ko" id="eptab-ko" onclick="setEditPos('ko')" type="button">後衛</button>
+        <button class="ptab zen" id="eptab-zen" onclick="setEditPos('zen')" type="button">前衛</button>
+        <button class="ptab sh" id="eptab-sh" onclick="setEditPos('sh')" type="button">初心者</button>
+      </div>
+    </div>
+    <div class="clbl">採点内容</div>
+    <div id="edit-scores"></div>
+    <div class="total" style="margin-top:12px">
+      <span class="tlbl">合計スコア</span>
+      <span><span class="tnum" id="etot-num">0</span> <span class="tden" id="etot-den">/ 0</span></span>
+    </div>
+    <div class="fld" style="margin-top:12px">
+      <label class="flbl">採点者</label>
+      <input class="inp" id="edit-judge" type="text">
+    </div>
+    <button class="btn btn-g" onclick="doSaveEdit()" type="button">✔ 保存する</button>
+    <button class="btn btn-r" onclick="doDelEdit()" type="button">🗑 この記録を削除する</button>
+  </div>
+</div>
+
+<script>
+var ITEMS = {
+  ko: [
+    {n:'ファーストサーブ',m:10},{n:'セカンドサーブ',m:10},
+    {n:'フォアストローク',m:10},{n:'バックストローク',m:10},
+    {n:'フォアトップ打ち',m:10},{n:'回り込みトップ打ち',m:10},
+    {n:'フォアロブ',m:10},{n:'バックロブ',m:10}
+  ],
+  zen: [
+    {n:'ファーストサーブ',m:10},{n:'セカンドサーブ',m:10},
+    {n:'フォアストローク',m:10},{n:'バックストローク',m:10},
+    {n:'セカンドレシーブ',m:10},{n:'フォアボレー',m:10},
+    {n:'バックボレー',m:10},{n:'スマッシュ',m:10}
+  ],
+  sh: [
+    {n:'ファーストサーブ',m:10},{n:'セカンドサーブ',m:10},
+    {n:'フォアストローク',m:10},{n:'バックストローク',m:10},
+    {n:'正面ボレー',m:10},{n:'スマッシュ',m:10}
+  ]
+};
+var PL = {ko:'後衛', zen:'前衛', sh:'初心者'};
+var PC = {ko:'pko', zen:'pzen', sh:'psh'};
+var LS = 'st61v2';
+var GAS = 'https://script.google.com/macros/s/AKfycby8fjZQfIyGF8xfq7hPjKnF2UDoAjatengHYMoZDqxQ7f4UiGNwbV4xTYZg8k060wI/exec';
+
+var D = {teacher:'', items:null, results:[]};
+try {
+  var saved = localStorage.getItem(LS);
+  if (saved) D = JSON.parse(saved);
+} catch(e) {}
+if (!D.items) D.items = JSON.parse(JSON.stringify(ITEMS));
+if (!D.results) D.results = [];
+['ko','zen','sh'].forEach(function(p){
+  if (!D.items[p]) D.items[p] = JSON.parse(JSON.stringify(ITEMS[p]));
+});
+
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify(D)); } catch(e) {}
+}
+
+function setSyncBar(msg, color) {
+  var bar = document.getElementById('sync-bar');
+  if (!bar) return;
+  bar.style.display = 'block';
+  bar.style.background = color === 'ok' ? '#E1F5EE' : color === 'err' ? '#FCEBEB' : '#FAEEDA';
+  bar.style.color = color === 'ok' ? '#0F6E56' : color === 'err' ? '#A32D2D' : '#633806';
+  bar.textContent = msg;
+}
+
+function gasGet(callback) {
+  setSyncBar('📡 最新データを取得中...', 'ing');
+  var script = document.createElement('script');
+  var cbName = 'gasCb_'+Date.now();
+  window[cbName] = function(data) {
+    delete window[cbName];
+    document.body.removeChild(script);
+    callback(data);
+  };
+  script.src = GAS + '?action=get&callback=' + cbName;
+  script.onerror = function() {
+    delete window[cbName];
+    document.body.removeChild(script);
+    setSyncBar('⚠️ 通信エラー（オフラインで動作中）', 'err');
+    callback(null);
+  };
+  document.body.appendChild(script);
+}
+
+function gasPost(record, callback) {
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', GAS + '?action=post&data=' + encodeURIComponent(JSON.stringify(record)));
+  xhr.onload = function() {
+    try {
+      var res = JSON.parse(xhr.responseText);
+      if (callback) callback(res);
+    } catch(e) { if (callback) callback(null); }
+  };
+  xhr.onerror = function() { if (callback) callback(null); };
+  xhr.send();
+}
+
+function gasDel(id, callback) {
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', GAS + '?action=delete&id=' + id);
+  xhr.onload = function() { if (callback) callback(); };
+  xhr.onerror = function() { if (callback) callback(); };
+  xhr.send();
+}
+
+function syncFromServer() {
+  setSyncBar('📡 同期中...', 'ing');
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', GAS + '?action=get');
+  xhr.onload = function() {
+    try {
+      var res = JSON.parse(xhr.responseText);
+      if (res.status === 'ok') {
+        D.results = res.records;
+        save();
+        setSyncBar('✅ 同期済み（' + D.results.length + '件）', 'ok');
+        renderRec();
+        renderRank();
+      } else {
+        setSyncBar('⚠️ 同期失敗', 'err');
+      }
+    } catch(e) {
+      setSyncBar('⚠️ 通信エラー', 'err');
+    }
+  };
+  xhr.onerror = function() { setSyncBar('⚠️ オフライン', 'err'); };
+  xhr.send();
+}
+
+var curPos = 'ko';
+var scores = {};
+var rFilter = 'all';
+var rSort = 'total';
+var editId = null;
+var editPos = 'ko';
+var editSc = {};
+
+function initSc() {
+  scores = {};
+  for (var i=0; i<D.items[curPos].length; i++) scores[i] = 0;
+}
+initSc();
+
+/* ===== SETUP ===== */
+function startApp() {
+  var name = document.getElementById('inp-teacher').value.trim();
+  if (!name) { alert('名前を入力してください'); return; }
+  D.teacher = name; save();
+  showMain();
+}
+function resetTeacher() {
+  if (!confirm('採点者名を変更しますか？')) return;
+  document.getElementById('pg-setup').className = 'pg on';
+  ['score','rank','rec','set'].forEach(function(p){ document.getElementById('pg-'+p).className = 'pg'; });
+  document.getElementById('nav').style.display = 'none';
+  document.getElementById('chip').style.display = 'none';
+}
+function showMain() {
+  document.getElementById('pg-setup').className = 'pg';
+  document.getElementById('nav').style.display = 'flex';
+  var chip = document.getElementById('chip');
+  chip.style.display = 'inline-block';
+  chip.textContent = D.teacher;
+  document.getElementById('set-teacher').value = D.teacher;
+  goto('score');
+  // 起動時に最新データを取得
+  setTimeout(function(){ syncFromServer(); }, 500);
+}
+
+/* ===== NAV ===== */
+function goto(page) {
+  ['score','rank','rec','set'].forEach(function(p){
+    document.getElementById('pg-'+p).className = 'pg';
+    document.getElementById('nb-'+p).className = 'nb';
+  });
+  document.getElementById('pg-'+page).className = 'pg on';
+  document.getElementById('nb-'+page).className = 'nb on';
+  if (page === 'rank') renderRank();
+  if (page === 'rec') renderRec();
+  if (page === 'set') renderSet();
+}
+
+/* ===== SCORE ===== */
+function setPos(pos) {
+  curPos = pos;
+  ['ko','zen','sh'].forEach(function(p){
+    var el = document.getElementById('ptab-'+p);
+    el.className = 'ptab '+p+(p===pos?' on':'');
+  });
+  initSc();
+  renderScore();
+  document.getElementById('score-lbl').textContent = PL[pos]+'スキル採点';
+}
+
+function renderScore() {
+  var list = document.getElementById('score-list');
+  var items = D.items[curPos];
+  var html = '';
+  for (var i=0; i<items.length; i++) {
+    var it = items[i];
+    html += '<div class="sitem">';
+    html += '<div class="sname">'+esc(it.n)+'</div>';
+    html += '<div class="sctrl">';
+    html += '<button class="sbtn" onclick="adj('+i+',-1)" type="button">&#8722;</button>';
+    html += '<input class="sinp" type="number" id="sn-'+i+'" value="'+(scores[i]||0)+'" min="0" max="'+it.m+'" inputmode="numeric" onchange="setScore('+i+','+it.m+',this.value)" onfocus="this.select()">';
+    html += '<button class="sbtn" onclick="adj('+i+',1)" type="button">&#43;</button>';
+    html += '<span class="smax">/ '+it.m+'</span>';
+    html += '</div></div>';
+  }
+  list.innerHTML = html;
+  updTotal();
+}
+
+function adj(i, d) {
+  var mx = D.items[curPos][i].m;
+  scores[i] = Math.max(0, Math.min(mx, (scores[i]||0) + d));
+  var el = document.getElementById('sn-'+i);
+  if (el) el.value = scores[i];
+  updTotal();
+}
+function setScore(i, max, val) {
+  var v = parseInt(val);
+  if (isNaN(v) || v < 0) v = 0;
+  if (v > max) v = max;
+  scores[i] = v;
+  var el = document.getElementById('sn-'+i);
+  if (el) el.value = v;
+  updTotal();
+}
+
+function updTotal() {
+  var tot = 0, mx = 0;
+  var items = D.items[curPos];
+  for (var i=0; i<items.length; i++) { tot += (scores[i]||0); mx += items[i].m; }
+  document.getElementById('tot-num').textContent = tot;
+  document.getElementById('tot-den').textContent = '/ '+mx;
+}
+
+/* ===== CONFIRM ===== */
+function openConfirm() {
+  var name = document.getElementById('inp-player').value.trim();
+  if (!name) { alert('選手名を入力してください'); return; }
+  if (!D.teacher) { alert('採点者名を設定してください（設定タブ）'); return; }
+  var items = D.items[curPos];
+  var tot = 0, mx = 0;
+  for (var i=0; i<items.length; i++) { tot += (scores[i]||0); mx += items[i].m; }
+  var html = '';
+  html += '<div class="crow"><span>選手名</span><strong>'+esc(name)+'</strong></div>';
+  html += '<div class="crow"><span>ポジション</span><strong>'+PL[curPos]+'</strong></div>';
+  html += '<div class="crow"><span>採点者</span><strong>'+esc(D.teacher)+'</strong></div>';
+  html += '<div style="height:1px;background:#e8e8e8;margin:8px 0"></div>';
+  for (var i=0; i<items.length; i++) {
+    html += '<div class="crow"><span>'+esc(items[i].n)+'</span><strong>'+(scores[i]||0)+' / '+items[i].m+'</strong></div>';
+  }
+  html += '<div style="display:flex;justify-content:space-between;padding:10px 0 0;font-size:15px;font-weight:700;color:#0F6E56"><span>合計</span><span>'+tot+' / '+mx+'</span></div>';
+  document.getElementById('confirm-body').innerHTML = html;
+  document.getElementById('m-confirm').className = 'mover';
+}
+function closeConfirm() { document.getElementById('m-confirm').className = 'mover hide'; }
+function doRecord() {
+  var name = document.getElementById('inp-player').value.trim();
+  if (!name) return;
+  var items = D.items[curPos];
+  var detail = [];
+  var tot = 0, mx = 0;
+  for (var i=0; i<items.length; i++) {
+    var sc = scores[i]||0;
+    detail.push({n:items[i].n, s:sc, m:items[i].m});
+    tot += sc; mx += items[i].m;
+  }
+  var now = new Date();
+  var time = now.toLocaleDateString('ja-JP')+' '+now.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+  D.results.push({id:now.getTime(), player:name, pos:curPos, judge:D.teacher, total:tot, max:mx, detail:detail, time:time});
+  save();
+  closeConfirm();
+  initSc();
+  document.getElementById('inp-player').value = '';
+  renderScore();
+  // GASに送信
+  var newRec = D.results[D.results.length-1];
+  setSyncBar('📡 サーバーに送信中...', 'ing');
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', GAS + '?action=post&data=' + encodeURIComponent(JSON.stringify(newRec)));
+  xhr.onload = function() {
+    try {
+      var res = JSON.parse(xhr.responseText);
+      if (res.status === 'ok') { setSyncBar('✅ 送信完了・全員に共有されました', 'ok'); }
+      else { setSyncBar('⚠️ 送信失敗（端末には保存済み）', 'err'); }
+    } catch(e) { setSyncBar('⚠️ 送信失敗（端末には保存済み）', 'err'); }
+  };
+  xhr.onerror = function() { setSyncBar('⚠️ オフライン（端末には保存済み）', 'err'); };
+  xhr.send();
+  alert('「'+name+'」の採点を記録しました！\n合計: '+tot+' / '+mx);
+}
+
+/* ===== RANKING ===== */
+
+// 同じ選手名＋ポジションでグループ化して平均を計算
+function calcFinal(res) {
+  var map = {};
+  for (var i=0; i<res.length; i++) {
+    var r = res[i];
+    var key = r.player + '||' + r.pos;
+    if (!map[key]) map[key] = {player:r.player, pos:r.pos, records:[], itemMap:{}};
+    map[key].records.push(r);
+    // 項目別に合算
+    for (var j=0; j<r.detail.length; j++) {
+      var d = r.detail[j];
+      if (!map[key].itemMap[d.n]) map[key].itemMap[d.n] = {sum:0, max:d.m, cnt:0};
+      map[key].itemMap[d.n].sum += d.s;
+      map[key].itemMap[d.n].cnt++;
+    }
+  }
+  var finals = [];
+  for (var key in map) {
+    var g = map[key];
+    var cnt = g.records.length;
+    // 合計・満点
+    var totalSum = 0, totalMax = 0;
+    for (var i=0; i<g.records.length; i++) { totalSum += g.records[i].total; totalMax = g.records[i].max; }
+    var avg = Math.round(totalSum / cnt * 10) / 10;
+    // 項目別平均
+    var itemAvg = [];
+    for (var nm in g.itemMap) {
+      var it = g.itemMap[nm];
+      itemAvg.push({n:nm, avg: Math.round(it.sum/it.cnt*10)/10, max:it.max});
+    }
+    finals.push({
+      player: g.player, pos: g.pos,
+      avg: avg, max: totalMax, cnt: cnt,
+      pct: Math.round(avg/totalMax*1000)/10,
+      itemAvg: itemAvg,
+      records: g.records
+    });
+  }
+  return finals;
+}
+
+function renderRank() {
+  var res = D.results;
+  var sgrid = document.getElementById('sgrid');
+  var rlist = document.getElementById('rank-list');
+  var frow  = document.getElementById('frow');
+  var rsel  = document.getElementById('rank-sel');
+
+  if (!res.length) {
+    sgrid.innerHTML = '<p style="color:#aaa;font-size:14px;grid-column:1/-1;padding:20px 0;text-align:center">まだ記録がありません</p>';
+    rlist.innerHTML = ''; frow.innerHTML = ''; rsel.innerHTML = '';
+    return;
+  }
+
+  var finals = calcFinal(res);
+
+  // フィルター
+  var filtered = finals.filter(function(f){ return rFilter==='all' || f.pos===rFilter; });
+
+  // 統計
+  function byPos(p) { return finals.filter(function(f){return f.pos===p;}); }
+  function avgOf(arr) {
+    if (!arr.length) return 0;
+    var s=0; for(var i=0;i<arr.length;i++) s+=arr[i].avg;
+    return Math.round(s/arr.length*10)/10;
+  }
+  var topF = null;
+  for (var i=0; i<finals.length; i++) { if(!topF || finals[i].avg > topF.avg) topF = finals[i]; }
+
+  sgrid.innerHTML =
+    '<div class="sbox"><div class="slbl">&#127942; 総合1位</div><div class="sval" style="font-size:16px">'+(topF?esc(topF.player):'—')+'</div><div class="ssub">'+(topF?topF.avg:'0')+'点'+(topF?(' <span class="pill '+PC[topF.pos]+'">'+PL[topF.pos]+'</span>'):'')+'</div></div>'+
+    '<div class="sbox"><div class="slbl">採点人数</div><div class="sval">'+finals.length+'人</div><div class="ssub">'+['ko','zen','sh'].map(function(p){return PL[p]+' '+byPos(p).length;}).join(' / ')+'</div></div>'+
+    '<div class="sbox"><div class="slbl">後衛 平均</div><div class="sval">'+avgOf(byPos('ko'))+'</div><div class="ssub">点</div></div>'+
+    '<div class="sbox"><div class="slbl">前衛 平均</div><div class="sval">'+avgOf(byPos('zen'))+'</div><div class="ssub">点 / 初心者 '+avgOf(byPos('sh'))+'点</div></div>';
+
+  var fbtns = '';
+  var flist = ['all','ko','zen','sh'];
+  for (var fi=0; fi<flist.length; fi++) {
+    var fv = flist[fi];
+    var fcls = 'fb' + (rFilter===fv?' on':'');
+    var flbl = fv==='all'?'全員':PL[fv];
+    fbtns += '<button class="'+fcls+'" onclick="rFilter=\''+fv+'\';rSort=\'total\';renderRank()" type="button">'+flbl+'</button>';
+  }
+  frow.innerHTML = fbtns;
+
+  // ソートオプション
+  var sopts = '<option value="total"'+(rSort==='total'?' selected':'')+'>平均スコア</option>';
+  sopts += '<option value="pct"'+(rSort==='pct'?' selected':'')+'>達成率(%)</option>';
+  if (rFilter !== 'all' && filtered.length && filtered[0].itemAvg) {
+    filtered[0].itemAvg.forEach(function(it){
+      sopts += '<option value="'+esc(it.n)+'"'+(rSort===it.n?' selected':'')+'>'+esc(it.n)+'</option>';
+    });
+  }
+  rsel.innerHTML = sopts;
+  rsel.onchange = function(){ rSort=this.value; renderRank(); };
+
+  // ソート
+  filtered.sort(function(a,b){
+    var va = getSortVal(a), vb = getSortVal(b);
+    return vb - va;
+  });
+  function getSortVal(f) {
+    if (rSort==='total') return f.avg;
+    if (rSort==='pct')   return f.pct;
+    for (var i=0; i<f.itemAvg.length; i++) { if(f.itemAvg[i].n===rSort) return f.itemAvg[i].avg; }
+    return 0;
+  }
+
+  var prev=-1, prevRk=0;
+  var html = '';
+  for (var i=0; i<filtered.length; i++) {
+    var f = filtered[i];
+    var val = getSortVal(f);
+    var rk = (val===prev)?prevRk:i+1; prev=val; prevRk=rk;
+    var maxVal = rSort==='pct'?100:f.max;
+    var pct = Math.min(100, Math.round(val/maxVal*100));
+    var bc = rk===1?'rb1':rk===2?'rb2':rk===3?'rb3':'rbn';
+    var dv = rSort==='pct'?val+'%':val;
+    var dm = rSort==='pct'?'100%':maxVal;
+    // 項目別平均の表示
+    var det = f.itemAvg.map(function(it){return it.n+': '+it.avg;}).join(' | ');
+    var judgeStr = f.records.map(function(r){return r.judge;}).join('・');
+    html += '<div class="rcard">';
+    html += '<div class="rbadge '+bc+'">'+rk+'</div>';
+    html += '<div class="rinfo">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center">';
+    html += '<span style="font-size:15px;font-weight:700">'+esc(f.player)+'<span class="pill '+PC[f.pos]+'">'+PL[f.pos]+'</span></span>';
+    html += '<div style="text-align:right">';
+    html += '<div style="font-size:20px;font-weight:800;color:#1D9E75">'+dv+'<span style="font-size:12px;font-weight:400;color:#aaa"> / '+dm+'</span></div>';
+    html += '<div style="font-size:10px;color:#aaa">'+f.cnt+'人平均</div>';
+    html += '</div></div>';
+    html += '<div class="prog"><div class="progf" style="width:'+pct+'%"></div></div>';
+    html += '<div style="font-size:11px;color:#aaa;word-break:break-all">'+esc(det)+'</div>';
+    html += '<div style="font-size:10px;color:#bbb;margin-top:2px">採点: '+esc(judgeStr)+'</div>';
+    html += '</div></div>';
+  }
+  rlist.innerHTML = html || '<p style="color:#aaa;font-size:14px;text-align:center;padding:20px 0">該当する記録がありません</p>';
+}
+
+/* ===== RECORDS ===== */
+function renderRec() {
+  var res = D.results.slice().reverse();
+  var list = document.getElementById('rec-list');
+  var empty = document.getElementById('rec-empty');
+  var del = document.getElementById('rec-del');
+  if (!res.length) { list.innerHTML=''; empty.style.display='block'; del.style.display='none'; return; }
+  empty.style.display='none'; del.style.display='block';
+  var html = '';
+  for (var i=0; i<res.length; i++) {
+    var r = res[i];
+    var det = r.detail.map(function(d){return d.n+': '+d.s;}).join(' | ');
+    html += '<div class="recc">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px">';
+    html += '<span style="font-size:15px;font-weight:700">'+esc(r.player)+'<span class="pill '+PC[r.pos]+'">'+PL[r.pos]+'</span></span>';
+    html += '<span style="font-size:18px;font-weight:800;color:#1D9E75">'+r.total+'<span style="font-size:12px;font-weight:400;color:#aaa"> / '+r.max+'</span></span>';
+    html += '</div>';
+    html += '<div style="font-size:11px;color:#888">採点者: '+esc(r.judge)+' / '+esc(r.time)+'</div>';
+    html += '<div style="font-size:11px;color:#aaa;margin-top:3px;word-break:break-all">'+esc(det)+'</div>';
+    html += '<div style="display:flex;gap:6px;margin-top:8px">';
+    html += '<button onclick="openEdit('+r.id+')" type="button" style="font-size:12px;font-weight:600;color:#1D9E75;background:#E1F5EE;border:none;border-radius:99px;padding:4px 12px;cursor:pointer">&#9999; 修正</button>';
+    html += '<button onclick="delById('+r.id+')" type="button" style="font-size:12px;font-weight:600;color:#A32D2D;background:#FCEBEB;border:none;border-radius:99px;padding:4px 12px;cursor:pointer">&#128465; 削除</button>';
+    html += '</div></div>';
+  }
+  list.innerHTML = html;
+}
+function delAll() { D.results=[]; save(); renderRec(); }
+function delById(id) {
+  if (!confirm('この記録を削除しますか？')) return;
+  D.results = D.results.filter(function(r){ return r.id !== id; });
+  save(); renderRec();
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', GAS + '?action=delete&id=' + id);
+  xhr.send();
+}
+
+/* ===== EDIT ===== */
+function openEdit(id) {
+  var r = null;
+  for (var i=0;i<D.results.length;i++){if(D.results[i].id===id){r=D.results[i];break;}}
+  if (!r) return;
+  editId=id; editPos=r.pos; editSc={};
+  document.getElementById('edit-player').value = r.player;
+  document.getElementById('edit-judge').value = r.judge;
+  ['ko','zen','sh'].forEach(function(p){
+    document.getElementById('eptab-'+p).className = 'ptab '+p+(p===editPos?' on':'');
+  });
+  for(var i=0;i<r.detail.length;i++) editSc[r.detail[i].n]=r.detail[i].s;
+  renderEditSc();
+  document.getElementById('m-edit').className = 'mover';
+}
+function closeEdit() { document.getElementById('m-edit').className = 'mover hide'; editId=null; }
+function setEditPos(pos) {
+  editPos=pos;
+  ['ko','zen','sh'].forEach(function(p){
+    document.getElementById('eptab-'+p).className = 'ptab '+p+(p===editPos?' on':'');
+  });
+  renderEditSc();
+}
+function renderEditSc() {
+  var items = D.items[editPos];
+  var html = '';
+  for (var i=0;i<items.length;i++) {
+    var it=items[i];
+    var cur = (editSc[it.n]!==undefined)?editSc[it.n]:0;
+    html += '<div class="esc">';
+    html += '<span class="escn">'+esc(it.n)+'</span>';
+    html += '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0">';
+    html += '<button class="escbtn" onclick="adjEdit(\''+esc(it.n)+'\','+it.m+',-1)" type="button">&#8722;</button>';
+    html += '<span class="escnum" id="esn-'+i+'">'+cur+'</span>';
+    html += '<button class="escbtn" onclick="adjEdit(\''+esc(it.n)+'\','+it.m+',1)" type="button">&#43;</button>';
+    html += '</div>';
+    html += '<span style="font-size:12px;color:#aaa;min-width:28px">/ '+it.m+'</span>';
+    html += '</div>';
+  }
+  document.getElementById('edit-scores').innerHTML = html;
+  updEditTotal();
+}
+function adjEdit(name, max, d) {
+  var cur = (editSc[name]!==undefined)?editSc[name]:0;
+  editSc[name] = Math.max(0, Math.min(max, cur+d));
+  var items = D.items[editPos];
+  for(var i=0;i<items.length;i++){
+    if(items[i].n===name){ var el=document.getElementById('esn-'+i); if(el)el.textContent=editSc[name]; }
+  }
+  updEditTotal();
+}
+function updEditTotal() {
+  var items=D.items[editPos], tot=0, mx=0;
+  for(var i=0;i<items.length;i++){tot+=(editSc[items[i].n]||0);mx+=items[i].m;}
+  document.getElementById('etot-num').textContent=tot;
+  document.getElementById('etot-den').textContent='/ '+mx;
+}
+function doSaveEdit() {
+  var idx=-1;
+  for(var i=0;i<D.results.length;i++){if(D.results[i].id===editId){idx=i;break;}}
+  if(idx===-1)return;
+  var pv=document.getElementById('edit-player').value.trim();
+  var jv=document.getElementById('edit-judge').value.trim();
+  if(!pv){alert('選手名を入力してください');return;}
+  var items=D.items[editPos], detail=[], tot=0, mx=0;
+  for(var i=0;i<items.length;i++){
+    var sc=editSc[items[i].n]||0;
+    detail.push({n:items[i].n,s:sc,m:items[i].m});
+    tot+=sc; mx+=items[i].m;
+  }
+  D.results[idx].player=pv; D.results[idx].judge=jv;
+  D.results[idx].pos=editPos; D.results[idx].total=tot;
+  D.results[idx].max=mx; D.results[idx].detail=detail;
+  save(); closeEdit(); renderRec();
+  // GASに更新送信
+  var rec = D.results[idx];
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', GAS + '?action=post&data=' + encodeURIComponent(JSON.stringify(rec)));
+  xhr.onload = function() {
+    try {
+      var res = JSON.parse(xhr.responseText);
+      setSyncBar(res.status==='ok'?'✅ 修正を共有しました':'⚠️ 共有失敗（端末には保存済み）', res.status==='ok'?'ok':'err');
+    } catch(e) { setSyncBar('⚠️ 共有失敗', 'err'); }
+  };
+  xhr.onerror = function() { setSyncBar('⚠️ オフライン', 'err'); };
+  xhr.send();
+  alert('記録を修正しました！');
+}
+function doDelEdit() {
+  if(!confirm('この記録を削除しますか？'))return;
+  var delId = editId;
+  D.results=D.results.filter(function(r){return r.id!==delId;});
+  save(); closeEdit(); renderRec();
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', GAS + '?action=delete&id=' + delId);
+  xhr.onload = function() { setSyncBar('✅ 削除を共有しました', 'ok'); };
+  xhr.onerror = function() {};
+  xhr.send();
+}
+
+/* ===== SETTINGS ===== */
+function renderSet() {
+  document.getElementById('set-teacher').value = D.teacher;
+  var wrap = document.getElementById('set-items');
+  var html = '';
+  ['ko','zen','sh'].forEach(function(pos){
+    html += '<div class="card" style="margin-bottom:12px">';
+    html += '<div class="clbl">'+PL[pos]+'の採点項目</div>';
+    var items = D.items[pos];
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      html += '<div class="seti">';
+      html += '<input type="text" value="'+esc(it.n)+'" onchange="D.items[\''+pos+'\']['+i+'].n=this.value;save()">';
+      html += '<span style="font-size:12px;color:#888;flex-shrink:0">満点</span>';
+      html += '<input type="number" min="1" max="100" value="'+it.m+'" onchange="D.items[\''+pos+'\']['+i+'].m=Math.max(1,parseInt(this.value)||1);save()">';
+      html += '<button class="dbtn" onclick="D.items[\''+pos+'\'].splice('+i+',1);save();renderSet()" type="button">&#10005;</button>';
+      html += '</div>';
+    }
+    html += '<div class="arow">';
+    html += '<input type="text" id="ni-'+pos+'" placeholder="項目名">';
+    html += '<button onclick="addItem(\''+pos+'\')" type="button">追加</button>';
+    html += '</div>';
+    html += '</div>';
+  });
+  wrap.innerHTML = html;
+}
+function addItem(pos) {
+  var el = document.getElementById('ni-'+pos);
+  if (!el||!el.value.trim()) return;
+  D.items[pos].push({n:el.value.trim(),m:10});
+  el.value=''; save(); renderSet();
+}
+
+/* ===== SYNC ===== */
+function openSync() {
+  syncTab('send');
+  var data = {results:D.results, v:1};
+  document.getElementById('exp-data').value = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  document.getElementById('m-sync').className = 'mover';
+}
+function closeSync() { document.getElementById('m-sync').className = 'mover hide'; }
+function syncTab(t) {
+  document.getElementById('spanel-s').style.display = t==='send'?'block':'none';
+  document.getElementById('spanel-r').style.display = t==='recv'?'block':'none';
+  document.getElementById('stab-s').className = 'stab'+(t==='send'?' on':'');
+  document.getElementById('stab-r').className = 'stab'+(t==='recv'?' on':'');
+}
+function doCopy() {
+  var txt = document.getElementById('exp-data').value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ alert('コピーしました！\nLINEなどで他の先生に送ってください。'); });
+  } else {
+    var ta = document.getElementById('exp-data');
+    ta.select(); document.execCommand('copy');
+    alert('コピーしました！');
+  }
+}
+function doImport() {
+  var raw = document.getElementById('imp-data').value.trim();
+  if (!raw) { alert('データを貼り付けてください'); return; }
+  try {
+    var parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (!parsed.results) throw new Error('invalid');
+    var added = 0;
+    for(var i=0;i<parsed.results.length;i++){
+      var r=parsed.results[i], found=false;
+      for(var j=0;j<D.results.length;j++){if(D.results[j].id===r.id){found=true;break;}}
+      if(!found){D.results.push(r);added++;}
+    }
+    save();
+    document.getElementById('imp-data').value='';
+    closeSync();
+    alert(added+'件の記録を取り込みました！');
+    renderRec(); renderRank();
+  } catch(e) { alert('データの読み込みに失敗しました。\n正しいデータを貼り付けてください。'); }
+}
+
+/* ===== CSV ===== */
+function dlCSV(csv, fn) {
+  var blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href=url; a.download=fn;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function expCSV() {
+  if(!D.results.length){alert('記録がありません');return;}
+  var finals = calcFinal(D.results);
+  finals.sort(function(a,b){return b.avg-a.avg;});
+  // 項目名収集
+  var names = [];
+  if (finals.length && finals[0].itemAvg) {
+    for(var j=0;j<finals[0].itemAvg.length;j++) names.push(finals[0].itemAvg[j].n);
+  }
+  var header = ['選手名','ポジション','平均スコア','満点','達成率(%)','採点人数','採点者'].concat(names);
+  var rows = [header.join(',')];
+  for(var i=0;i<finals.length;i++){
+    var f=finals[i];
+    var judgeStr=f.records.map(function(r){return r.judge;}).join('/');
+    var cols=[f.player,PL[f.pos],f.avg,f.max,f.pct,f.cnt,judgeStr];
+    for(var k=0;k<names.length;k++){
+      var found=false;
+      for(var j=0;j<f.itemAvg.length;j++){if(f.itemAvg[j].n===names[k]){cols.push(f.itemAvg[j].avg);found=true;break;}}
+      if(!found)cols.push('');
+    }
+    rows.push(cols.join(','));
+  }
+  // 個別記録シートも追加
+  rows.push('');
+  rows.push('--- 個別採点記録 ---');
+  var allNames = [];
+  for(var i=0;i<D.results.length;i++){
+    for(var j=0;j<D.results[i].detail.length;j++){
+      var nm=D.results[i].detail[j].n;
+      if(allNames.indexOf(nm)===-1)allNames.push(nm);
+    }
+  }
+  rows.push(['選手名','ポジション','合計スコア','満点','達成率(%)','採点者','日時'].concat(allNames).join(','));
+  var sorted=D.results.slice().sort(function(a,b){return b.total-a.total;});
+  for(var i=0;i<sorted.length;i++){
+    var r=sorted[i];
+    var pct=Math.round(r.total/r.max*1000)/10;
+    var cols=[r.player,PL[r.pos],r.total,r.max,pct,r.judge,r.time];
+    for(var k=0;k<allNames.length;k++){
+      var found=false;
+      for(var j=0;j<r.detail.length;j++){if(r.detail[j].n===allNames[k]){cols.push(r.detail[j].s);found=true;break;}}
+      if(!found)cols.push('');
+    }
+    rows.push(cols.join(','));
+  }
+  dlCSV(rows.join('\n'),'61期スキルテスト集計.csv');
+}
+function expCSVItem() {
+  if(!D.results.length){alert('記録がありません');return;}
+  var lines=[];
+  ['ko','zen','sh'].forEach(function(pos){
+    var pr=D.results.filter(function(r){return r.pos===pos;});
+    if(!pr.length)return;
+    lines.push(PL[pos]+'項目別集計');
+    D.items[pos].forEach(function(it){
+      lines.push(',,項目: '+it.n+'（満点: '+it.m+'）');
+      lines.push(',順位,選手名,得点,採点者');
+      var ws=pr.map(function(r){
+        var sc=0;
+        for(var i=0;i<r.detail.length;i++){if(r.detail[i].n===it.n){sc=r.detail[i].s;break;}}
+        return {player:r.player,score:sc,judge:r.judge};
+      });
+      ws.sort(function(a,b){return b.score-a.score;});
+      var pv=-1,pvk=0;
+      for(var i=0;i<ws.length;i++){
+        var rk=(ws[i].score===pv)?pvk:i+1; pv=ws[i].score; pvk=rk;
+        lines.push(','+rk+','+ws[i].player+','+ws[i].score+','+ws[i].judge);
+      }
+      lines.push('');
+    });
+    lines.push(',,'+PL[pos]+' 合計順位');
+    lines.push(',順位,選手名,合計,満点,達成率(%)');
+    var sorted=pr.slice().sort(function(a,b){return b.total-a.total;});
+    var pv2=-1,pvk2=0;
+    for(var i=0;i<sorted.length;i++){
+      var r=sorted[i];
+      var rk=(r.total===pv2)?pvk2:i+1; pv2=r.total; pvk2=rk;
+      lines.push(','+rk+','+r.player+','+r.total+','+r.max+','+Math.round(r.total/r.max*1000)/10);
+    }
+    lines.push('');
+  });
+  dlCSV(lines.join('\n'),'61期スキルテスト項目別集計.csv');
+}
+
+/* ===== UTIL ===== */
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ===== INIT ===== */
+if (D.teacher) { showMain(); } else { renderScore(); }
+</script>
+</body>
+</html>
